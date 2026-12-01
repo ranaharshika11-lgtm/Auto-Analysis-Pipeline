@@ -13,12 +13,13 @@ def load_data(uploaded_file):
     except Exception as e:
       raise ValueError('Error loading file',e) 
 def get_eda_summary(df):
-    buffer=io.StringIO()
+     buffer=io.StringIO()
     df.info(buf=buffer)
     info_str=buffer.getvalue()
-    missing_df = pd.DataFrame({'Column':df.columns,'Data Type':df.dtypes.values,'Missing Values':df.isnull().sum().values,
-    'Missing(%)': np.round((df.isnull().sums().values/len(df)*100,2),'Unique Values': df.nunique().values})
-     return{
+    missing_df = pd.DataFrame( 
+      {'Column':df.columns,'Data Type':df.dtypes.values,'Missing Values':df.isnull().sum().values,
+    'Missing(%)': np.round(df.isnull().sums().values/len(df)*100,2),'Unique Values': df.nunique().values})
+    return{
          "shape":df.shape,"duplicates":df.duplicated().sum(),"info":into_str,"missing_summary":missing_df,"numeric_desc":
          df.describe().T
  if not df.select_dtypes(include=np.number).empty else
