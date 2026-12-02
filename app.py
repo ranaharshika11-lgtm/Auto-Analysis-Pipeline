@@ -27,13 +27,12 @@ with st.sidebar:
        df=load_data(uploaded_file)
        st.session_state.raw_df=df.copy
        st.session_state.working_df=df.copy
-       st.session_state.pipeline_logs=["Loaded",uploaded_file.name,df.shape[0],"rows",
-                                       df.shape[1],"columns"]
+       st.session_state.pipeline_logs=["Loaded",uploaded_file.name,df.shape[0],"rows", df.shape[1],"columns"]
        st.session_state.charts=[]
        st.success("Dataset loaded successfully")
      
       except Exception as e:
-       st.error(str(e))
+        st.error(str(e))
 
 st.divider()
 st.subheader("Pipeline Execution Log 📊")
