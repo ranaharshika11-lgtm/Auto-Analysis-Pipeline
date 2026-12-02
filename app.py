@@ -13,7 +13,8 @@ if 'working_df' not in st.session_state:
   st.session_state.working_df=None  
 if 'pipeline_logs' not in st.session_state:
   st.session_state.pipeline_logs=[]
-if 'charts' not in st.session_state.charts=[]:
+if 'charts' not in st.session_state.charts:
+  st.session_state.charts=[]
 def log_action(message):
   st.session_state.pipeline_logs.append(message)
 with st.sidebar:
