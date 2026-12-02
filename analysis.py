@@ -65,7 +65,39 @@ def get_eda_summary(df):
             df_clean[cols].fillna(df_clean[cols].mode()[0],inplace=True)  
           else:
             df_clean[cols].fillna('unknown',inplace=True)
-  return df_clean                
+  return df_clean      
+
+def preprocess_data(df,type_conversions,encode_cols,scaling_method):
+    df_proc=df.copy()
+    for col,target_type in type_conversions.items():
+        try:
+            if target_type=="Numeric("float"):
+              df_proc[cols]=pd.to_numeric(df_proc[col]
+               df_proc[col] = pd.to_numeric(df_proc[col], errors='coerce').fillna(0).astype(int)
+            elif target_type == "String / Categorical":
+                df_proc[col] = df_proc[col].astype(str)
+            elif target_type == "Datetime":
+                df_proc[col] = pd.to_datetime(df_proc[col], errors='coerce')
+        except Exception as e:
+            raise ValueError(f"Failed converting '{col}' to {target_type}: {e}")
+
+
+    if encode_cols:
+        if encoding_method == "Label Encoding":
+            le = LabelEncoder()
+            for col in encode_cols:
+                df_proc[col] = le.fit_transform(df_proc[col].astype(str))
+        elif encoding_method == "One-Hot Encoding":
+            df_proc = pd.get_dummies(df_proc, columns=encode_cols, drop_first=True, dtype=int)
+
+    
+    if scale_cols and scaling_method != "None":
+        scaler = StandardScaler() if scaling_method == "Standard Scaler (Z-score)" else MinMaxScaler()
+        df_proc[scale_cols] = scaler.fit_transform(df_proc[scale_cols])
+
+    return df_proc 
+     
+     
 
 
 
