@@ -52,14 +52,32 @@ tab1,tab2,tab3,tab4,tab5,tab6=st.tags(["🧐Exploratory Data Analysis","🧹 Dat
 with tab1:
   st.header("🧐Exploratory Data Analysis")
   eda=get_eda_summary(df)
-  c1,c2,c3,c4=st.columns()
+  c1,c2,c3,c4=st.columns(4)
   c1.matric("Total Rows",f"{eda["shape"][0]:,}")
   c2.matric("Total Columns",f"{eda["shape"][1]:,}")
   c3.matric("Duplicate Rows",f"{eda["duplicate"]:,}")
   c4.matric("Total Missing Cells",f"{df.isnull().sum().sum():,}")
-  st.sub_header("Data Preview")
-  st.dataframe("")
-  
+  st.subheader("Data Preview")
+  st.dataframe(df.head(10),use_container_width=True)
+  col_left,col_right=st.columms2()
+  with col_left:
+    st.subheader("Columns schema & Missing Values")
+    st.dataframe(eda["missing_summary"],use_container_width=True
+                 
+  with col_right:
+    st.subheader("Pandas.info()Output")
+    st.text(eda["info"]
+    st.subheader("Statistical Summary("Numerical Columns)")
+    if not eda["numeric_desc"].empty:
+      st.dataframe(eda["numeric_desc"],use_container_width=True)
+    elses:
+      st.info("No numerical columns detected")
+      st.subheader("Categorical Summary")
+    if not eda["categorical_desc"].empty:
+      st.dataframe(eda["categorical_desc"],use_container_width=True)
+    
+    
+          
     
           
             
