@@ -68,14 +68,23 @@ with tab1:
     st.subheader("Pandas.info()Output")
     st.text(eda["info"]
     st.subheader("Statistical Summary("Numerical Columns)")
-    if not eda["numeric_desc"].empty:
-      st.dataframe(eda["numeric_desc"],use_container_width=True)
-    elses:
-      st.info("No numerical columns detected")
-      st.subheader("Categorical Summary")
-    if not eda["categorical_desc"].empty:
-      st.dataframe(eda["categorical_desc"],use_container_width=True)
-    
+      if not eda["numeric_desc"].empty:
+        st.dataframe(eda["numeric_desc"],use_container_width=True)
+      elses:
+        st.info("No numerical columns detected")
+        st.subheader("Categorical Summary")
+      if not eda["categorical_desc"].empty:
+        st.dataframe(eda["categorical_desc"],use_container_width=True)
+      
+with tab12:
+  st.header("Automated Data Cleaning")
+  st.markdown("Configure rules to remove duplicates, prune sparse columns, and impute missing values,")
+  
+  col1,col2
+  with col1:
+  remove_dups=st.checkbox("Remove Duplicate Rows"
+  
+  
     
           
     
