@@ -42,7 +42,40 @@ if st.session_state.pipeline_logs:
 else:
   st.caption("No operations executed yet")
   
-      
+if st.session_state.working_df is None:
+  st.info("Please upload a csv or excel file from side bar")
+  st.stop()
+
+df=st.session_state.working_df
+tab1,tab2,tab3,tab4,tab5,tab6=st.tags(["🧐Exploratory Data Analysis","🧹 Data Cleaning","🛠️ Pre processing",
+                                      "🪄Feature transformation","🎯Visual dashboard and KPI","✨Export clean data"])
+with tab1:
+  st.header("🧐Exploratory Data Analysis")
+  eda=get_eda_summary(df)
+  c1,c2,c3,c4=st.columns()
+  c1.matric("Total Rows",f"{eda["shape"][0]:,}")
+  c2.matric("Total Columns",f"{eda["shape"][1]:,}")
+  c3.matric("Duplicate Rows",f"{eda["duplicate"]:,}")
+  c4.matric("Total Missing Cells",f"{df.isnull().sum().sum():,}")
+  st.sub_header("Data Preview")
+  st.dataframe("")
+  
+    
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
   
 
 
