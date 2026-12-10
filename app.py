@@ -76,13 +76,85 @@ with tab1:
       if not eda["categorical_desc"].empty:
         st.dataframe(eda["categorical_desc"],use_container_width=True)
       
-with tab12:
+with tab2:
   st.header("Automated Data Cleaning")
   st.markdown("Configure rules to remove duplicates, prune sparse columns, and impute missing values,")
   
-  col1,col2
-  with col1:
-  remove_dups=st.checkbox("Remove Duplicate Rows"
+  col1,col2=st.columns(2)
+ with col1:
+    remove_dups=st.checkbox("Remove Duplicate Rows", value=True)
+    drop_thresh=st.slider(
+       "Drop columns if missing % exceeds:"
+        min_value=10, max_value=100, value=100, step=5,
+        help="Set to 100% to keep all columns."
+        )
+ with col2:
+   num_strategy=st.selectbox(
+     "Missing Numerical Values Strategy",
+     ["Mode","Median","Zero", "Drop Rows", "Do Nothing"]
+   )
+   cat_strategy=st.selectbox(
+     "Missing Categorial Values Strategy",
+     ["Mode","Fill with 'Unknown'", "Drop Rows", "Do Nothing"]
+     )
+  if st.button("Run Data Cleaning", type="primary"):
+    cleaned_df=clean_df(df,remove_dups,num_strategy,cat_strategy,drop_thresh)
+    st.session_state.working_df=cleaned_df
+    log_action(f"Cleaned Data: Dups={remove_dups},Num={num_strategy},Cat={cat_strategy}->Shape{cleaned_df.shape}")
+    st.success(f"Data cleaned! Curent shape:{cleaned_data.shape[0]} rows x {cleaned_df.shape[1]} columns")
+    st.return()
+with tab3:
+  st.header("Data Preprocessing & Feature Scaling")
+  st.subheader("A. Data Type Conversion")
+  cols_to_convert= st.multiselect("Select columns to change data type:",df.columns.tolist())
+  type_conversions={}
+  if cols_to_convert:
+    type_cols=st.columns(len(cols_to_convert))
+    for idx,col in enumerate(cols_to_convert):
+      with type_cols[idx]:
+         type_conversions[col]=st.selectbox(
+           f"Target type for '{col}'",
+           ["Numeric (float)", "Integer (int)", "String/Categorial", "DateTime"],
+           key=f"dtype_{col}"
+           )
+   st.divider()
+   c_enc, c_scl=st.columns(2)
+   wth c_enc:
+     st.subheader=("B. Categorial Encoding)
+     cat_candidates= df.select_dtypes(include=['object','category']).columns.tolist()
+     encode_cols= st.multiselect("Select categorial columns to encode:",cat_candidates)
+     encoding_method= st.radio("Encoding Method:", ["Label Encoding","One-Hot Encoding"])
+   with c_scl:
+     st.subheader("C. Numerical Scaling")
+     num_candidates= df.select_dtypes(include=np.number).columns.tolist()
+     scale_cols= st.multiselect("Select numerical columns to scale:", num_candidates)
+     scaling_method= st.radio("Scaling Method:",["None","Standard Scaler (Z-score)", "Min-Max Scaler (0 to 1)"])
+
+   if st.button("Apply Preprocessing",type="primary"):
+    try:
+         proc_df=preprocess_data(
+                 df,type_conversions,encode_cols,encoding_method,scale_cols,scaling_method
+         )
+         st.session_state.working_df= proc_df
+         log_action(f"Preprocessed: Types={list(type_conversions.keys())},Encoded={encode_cols},Scaled={scale_cols}")
+         st.success("Preprocessing applied successfully!")
+         st.return()
+    except Exception as e:
+         st.error(str(e))
+ with tab4:
+     st.header("Dynamic Feature Engineering & Transformation")
+     st.markdown("Create new calculated columns dynamically using existing columns from your uploaded file.")
+     st.subheader("Available Columns in Dateset")
+     num_cols=df.select_dtypes(include=np.number).columns.tolist()
+     all_cols=df.columns.tolist()
+     st.info(f"Numerical Columns (Ready for Math):**'}',`{'`, `'.join(num_cols)}`")
+    
+           
+ 
+    
+     
+     
+    
   
   
     
