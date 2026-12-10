@@ -155,6 +155,8 @@ with tab3:
      with col_name_input:
          new_col_name=st.text_input("New Column Name", placeholder="e.g.,Total_Revenue or Profit_Margin")
      with col_builder:
+          st.caption("Quick Formula Helper (Optional)")
+          qb1
           
     
            
