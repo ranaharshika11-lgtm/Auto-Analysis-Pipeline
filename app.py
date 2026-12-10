@@ -148,6 +148,14 @@ with tab3:
      num_cols=df.select_dtypes(include=np.number).columns.tolist()
      all_cols=df.columns.tolist()
      st.info(f"Numerical Columns (Ready for Math):**'}',`{'`, `'.join(num_cols)}`")
+     with st.expander("View All Column Names"):
+        st.write(all_cols)
+
+     col_name_input,col_builder=st.columns([1,2])
+     with col_name_input:
+         new_col_name=st.text_input("New Column Name", placeholder="e.g.,Total_Revenue or Profit_Margin")
+     with col_builder:
+          
     
            
  
