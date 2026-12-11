@@ -96,6 +96,12 @@ def preprocess_data(df,type_conversions,encode_cols,scaling_method):
         df_proc[scale_cols] = scaler.fit_transform(df_proc[scale_cols])
 
     return df_proc 
+def apply_custom_transformation(df,new_col_name,expression):
+    df_trans=df.copy()
+    if not new_col_name or not expression:
+        raise ValueError("Both new column name and formula expression are required.")
+        df_trans[new_col_name]=df_trans.eval(expression)
+        return df_trans
      
      
 
