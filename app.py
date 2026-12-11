@@ -227,7 +227,50 @@ with tab5:
             st.rerun()
 
           for i,chart in enumerate(st.session_state.charts):
-          st.markdown(f"#### Chart 
+            st.markdown(f"#### Chart {i+1}:{chart['type']}")
+            fig,ax=plt.subplots(figsize=(10,4))
+            sns.set_theme(style="whitegrid")
+
+            try:
+              if chart["type"]=="Histogram":
+                sns.histplot(data=df,x=chart["x"],hue=chart["hue"],kde=True,ax=ax)
+                elif chart["type"] == "Bar Chart":
+                    if chart["y"]:
+                        sns.barplot(data=df, x=chart["x"], y=chart["y"], hue=chart["hue"], ax=ax, errorbar=None)
+                    else:
+                        sns.countplot(data=df, x=chart["x"], hue=chart["hue"], ax=ax)
+                elif chart["type"] == "Line Chart":
+                    sns.lineplot(data=df, x=chart["x"], y=chart["y"], hue=chart["hue"], ax=ax)
+                elif chart["type"] == "Scatter Plot":
+                    sns.scatterplot(data=df, x=chart["x"], y=chart["y"], hue=chart["hue"], ax=ax)
+                elif chart["type"] == "Box Plot":
+                    sns.boxplot(data=df, x=chart["x"], y=chart["y"], hue=chart["hue"], ax=ax)
+                elif chart["type"] == "Correlation Heatmap":
+                    corr = df.select_dtypes(include=np.number).corr()
+                    sns.heatmap(corr, annot=True, cmap="coolwarm", fmt=".2f", ax=ax)
+
+                plt.xticks(rotation=30, ha='right')
+                plt.tight_layout()
+                st.pyplot(fig)
+                plt.close(fig)
+            except Exception as e:
+                st.error(f"Could not render chart: {e}")
+                
+with tab6:
+    st.header("Export Cleaned & Transformed Dataset")
+    st.markdown("Review your final dataset and download it as a CSV file.")
+
+    st.dataframe(df.head(15), use_container_width=True)
+    st.write(f"**Final Dataset Dimensions:** `{df.shape[0]}` rows × `{df.shape[1]}` columns")
+
+    csv_data = df.to_csv(index=False).encode('utf-8')
+    st.download_button(
+        label="⬇️ Download Processed CSV File",
+        data=csv_data,
+        file_name="cleaned_transformed_dataset.csv",
+        mime="text/csv",
+        type="primary"
+    )
         
         
               
