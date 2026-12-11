@@ -156,7 +156,72 @@ with tab3:
          new_col_name=st.text_input("New Column Name", placeholder="e.g.,Total_Revenue or Profit_Margin")
      with col_builder:
           st.caption("Quick Formula Helper (Optional)")
-          qb1
+          qb1,qb2,qb3=st.columns([2,1,2])
+          col_a= qb1.selectbox("Column 1",[""]+num_cols, key="qb_c1")
+          op=qb2.selectbox("Operator",["+","-","*","/","**"],key="qb_op")
+          col_b= qb3.selectbox("Column2",[""],+ num_cols,key="qb_c2")
+     default_expr=f"{col_a} {op} {col_b}" if (col_a and col_b) else ""
+     expression=st.text_input(
+        "Formula Expression (Supports '+','-','*','/','**',parentheses, and column names)",
+        value=default_expr,
+        placeholder="e.g., (Price*Quantity)-Discount"
+     )
+     st.caption("Note: If a column name contains spaces,wrap it in backticks like '' 'Unit Price'*Quantity''.")
+     if st.button("Create New Column",type="primary")
+        try:
+            trans_df= apply_custom_transformation(df,new_col_name.strip(),expression)
+            st.session_state.working_df=trans_df
+            log_action(f"Created Column '{new_col_name}':'{expression}'")
+            st.success(f"Column '{new_col_name}' created successfully!")
+            st.return()
+        except Exception as e:
+            st.error(f"Formula Error: {e}")
+with tab5:
+      st.header("Interactive Analytics Dashboard & KPIs")
+      st.subheader("1.Custom Key Performance Indicators (KPIs)")
+      num_cols_dash=df.select_dtypes(include=np.number).columns.tolist()
+      if num_cols_dash:
+        selected_kpi_cols= st.multiselect(
+          "Select numerical columns to calculate KPIs:",
+          num_cols_dash,
+          default=num_cols_dash[:min(3,len(num_cols_dash))]
+        )
+        kpi_agg=st.selectbox("Aggregation Metric:",["Sum(Total)","Mean(Average)", "Median","Maximum","Minimum"])
+        if selected_kpi_cols:
+          kpi_cards=st.columns(len(selected_kpi_cols))
+          for idx, col in enumerate(selected_kpi_cols):
+            if kpi_agg=="Sum(Total)":
+              val=df[col].sum()
+            elif kpi_agg=="Mean(Average)":
+              val=df[col].mean()
+            elif Kpi_agg=="Median":
+              val=df[col].median()
+            elif kpi_agg=="Maximum":
+              val=df[col].max()
+            else:
+              val=df[col].min()
+            kpi_cards[idx].metric(label=f"{kpi_agg.split()[0]} of {col}", value=f"{val:,.2f}")
+        else:
+          st.warning("No numerical columns available for KPI calculation.")
+        st.divider()
+        st.subheader("2.Chart Builder (Matplotlib & Seaborn)")
+        c_type,c_x,c_y,c_hue=st.columns(4)
+        chart_type=c_type.selectbox(
+          "Select Chart Type"
+          ["Histogram","Bar Chart","Line Chart","Scatter Plot","Box Plot","Correlation Heatmap"]
+        )
+        all_cols_dash=df.columns.tolist()
+        x_col=c_x.selectbox("X-Axis Column",all_cols_dash) if chart_type != "Correlation Heatmap" else None
+        y_col=c_y.selectbox("Y-Axis Column",["None"] + num_cols_dash) if chart_type in ["Bar Chart","Line Chart","Scatter Plot","Box Plot"] else "None"
+        hue_col=c_hue.selectbox("Group/Color By (Hue)",["None"]+ all_cols_dash if chart_type != "Correlation Heatmap" else "None"
+        
+
+        
+        
+              
+              
+       
+            
           
     
            
