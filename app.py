@@ -102,7 +102,7 @@ with tab2:
     st.session_state.working_df=cleaned_df
     log_action(f"Cleaned Data: Dups={remove_dups},Num={num_strategy},Cat={cat_strategy}->Shape{cleaned_df.shape}")
     st.success(f"Data cleaned! Curent shape:{cleaned_data.shape[0]} rows x {cleaned_df.shape[1]} columns")
-    st.return()
+    st.rerun()
 with tab3:
   st.header("Data Preprocessing & Feature Scaling")
   st.subheader("A. Data Type Conversion")
@@ -138,7 +138,7 @@ with tab3:
          st.session_state.working_df= proc_df
          log_action(f"Preprocessed: Types={list(type_conversions.keys())},Encoded={encode_cols},Scaled={scale_cols}")
          st.success("Preprocessing applied successfully!")
-         st.return()
+         st.rerun()
     except Exception as e:
          st.error(str(e))
  with tab4:
@@ -173,7 +173,7 @@ with tab3:
             st.session_state.working_df=trans_df
             log_action(f"Created Column '{new_col_name}':'{expression}'")
             st.success(f"Column '{new_col_name}' created successfully!")
-            st.return()
+            st.rerun()
         except Exception as e:
             st.error(f"Formula Error: {e}")
 with tab5:
@@ -214,8 +214,20 @@ with tab5:
         x_col=c_x.selectbox("X-Axis Column",all_cols_dash) if chart_type != "Correlation Heatmap" else None
         y_col=c_y.selectbox("Y-Axis Column",["None"] + num_cols_dash) if chart_type in ["Bar Chart","Line Chart","Scatter Plot","Box Plot"] else "None"
         hue_col=c_hue.selectbox("Group/Color By (Hue)",["None"]+ all_cols_dash if chart_type != "Correlation Heatmap" else "None"
-        
+        if st.button("Add Chart to Dashboard"),type="primary"):
+          st.session_state.charts.append({
+            "type":chart_type,
+            "x":x_col,
+            "y":None if y_col =="None" else y_col,
+            "hue":None if hue_col=="None" else hue_col
+          }]
+        if st.session_state.charts:
+          if st.button("Clear All Charts")"
+            st.session_state.charts=[]
+            st.rerun()
 
+          for i,chart in enumerate(st.session_state.charts):
+          st.markdown(f"#### Chart 
         
         
               
