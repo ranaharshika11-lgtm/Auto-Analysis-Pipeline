@@ -151,14 +151,9 @@ Auto-Analysis-Pipeline/
 ├── app.py
 ├── requirements.txt
 ├── README.md
-│
+│── analysis.py
 ├── assets/
 │   └── dashboard.png
-│
-└── .gitignore
-
-
-Note: Update this structure to match your actual repository files.
 
 💻 Installation & Setup
 
@@ -194,7 +189,6 @@ Total Columns	14
 Duplicate Rows	0
 Missing Cells	0
 
-Values shown are from the dataset displayed in the application screenshot.
 
 🎯 Project Objectives
 Automate repetitive data analysis tasks.
